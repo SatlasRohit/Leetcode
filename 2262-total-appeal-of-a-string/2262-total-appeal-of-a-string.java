@@ -9,6 +9,8 @@ class Solution {
             int c = s.charAt(i) - 'a';
             sum += i - last[c];
             ans += sum;
+            System.out.println(sum);
+            System.out.println(ans);
             last[c] = i;
         }
         return ans;
