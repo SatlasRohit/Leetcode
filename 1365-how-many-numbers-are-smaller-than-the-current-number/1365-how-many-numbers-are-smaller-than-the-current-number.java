@@ -1,14 +1,19 @@
 class Solution {
     public int[] smallerNumbersThanCurrent(int[] nums) {
         int n = nums.length;
-        int[] ans = new int[n];
+        int[] freq = new int[101];
+        int[] res = new int[n];
         for(int i=0;i<n;i++){
-            int count = 0;
-            for(int j = 0 ; j < n ; j++ ){
-                if(nums[j] < nums[i]) count++;
-            }
-            ans[i] = count;
+            freq[nums[i]]++;
         }
-        return ans;
+
+        for(int i=1;i<101;i++){
+            freq[i] += freq[i-1];
+        }
+
+        for(int i=0;i<n;i++){
+            res[i] = nums[i] == 0 ? 0 : freq[nums[i] - 1];
+        }
+        return res;
     }
 }
