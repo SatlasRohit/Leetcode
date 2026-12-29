@@ -1,17 +1,14 @@
 class Solution {
     public List<Integer> findDisappearedNumbers(int[] nums) {
-        ArrayList<Integer> disappeared=new ArrayList<Integer>();
-        int len=nums.length;
-        int[] num=new int[len];
-        for(int i:nums){
-            num[i-1]=i;
+        int n = nums.length;
+        List<Integer> res = new ArrayList<>();
+        int[] dup = new int[n+1];
+        for(int num : nums){
+            dup[num]++;
         }
-        for(int i=0;i<len;i++){
-            if(num[i]==0){
-                disappeared.add(i+1);
-            }
+        for(int i=1;i<=n;i++){
+            if(dup[i] == 0) res.add(i);
         }
-        return disappeared;
-    
+        return res;
     }
 }
